@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "authorized_environment": true,
+  "purpose": "Foundation schema and SHA-256 evidence integrity verification sample",
+  "scenario": {
+    "scenario_id": "SYN-SCENARIO-0001",
+    "title": "Controlled Synthetic Verification Fixture",
+    "participant_consent": "verified_synthetic_test",
+    "notes": "Placeholder metadata containing no real individuals, platforms, or operational indicators."
+  }
+}

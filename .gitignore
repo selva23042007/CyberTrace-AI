@@ -1,0 +1,88 @@
+# -----------------------------------------------------------------------------
+# CyberTrace AI - Root .gitignore
+# -----------------------------------------------------------------------------
+
+# Environment and secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# SQLite / local test databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/coverage/
+frontend/.eslintcache
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Docker / Infrastructure local state
+infrastructure/**/terraform.tfstate*
+infrastructure/**/.terraform/
+*.override.yml
+
+# Logs & temporary files
+logs/
+*.log
+tmp/
+temp/
+
+# IDEs / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Evidence / generated artifacts (keep test-data synthetic samples tracked)
+evidence_store/
+exports/
+reports_output/

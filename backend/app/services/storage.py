@@ -75,10 +75,9 @@ class LocalEvidenceStorage:
 
 
 class PostgresEvidenceStorage:
-    """Persistent PostgreSQL BYTEA storage for ephemeral-disk free-tier hosts (Render + Neon).
+    """Persistent PostgreSQL BYTEA storage for bounded evidence and report artifacts.
 
-    Enforces per-object size limits and total storage quotas to stay safely inside
-    free-tier database bounds.
+    Enforces per-object size limits and total storage quotas inside PostgreSQL.
     """
 
     backend_name = "postgres"

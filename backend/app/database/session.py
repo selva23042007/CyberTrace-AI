@@ -11,20 +11,10 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.core.config import get_settings
 
 
-def normalize_database_url(url: str) -> str:
-    """Normalize Neon/Render PostgreSQL URLs to SQLAlchemy psycopg v3 driver syntax."""
-    cleaned = url.strip()
-    if cleaned.startswith("postgres://"):
-        return "postgresql+psycopg://" + cleaned[len("postgres://") :]
-    if cleaned.startswith("postgresql://"):
-        return "postgresql+psycopg://" + cleaned[len("postgresql://") :]
-    return cleaned
-
-
 def build_engine(database_url: str | None = None, **overrides: Any) -> Engine:
     """Create a configured SQLAlchemy engine appropriate for the dialect."""
     settings = get_settings()
-    url = normalize_database_url(database_url or settings.database_url)
+    url = database_url or settings.database_url
 
     engine_kwargs: dict[str, Any] = {
         "echo": settings.db_echo,
@@ -36,8 +26,6 @@ def build_engine(database_url: str | None = None, **overrides: Any) -> Engine:
     else:
         engine_kwargs["pool_size"] = settings.db_pool_size
         engine_kwargs["max_overflow"] = settings.db_max_overflow
-        # Recycle idle connections before Neon's 5-minute scale-to-zero timeout.
-        engine_kwargs["pool_recycle"] = 240
 
     engine_kwargs.update(overrides)
     return create_engine(url, **engine_kwargs)

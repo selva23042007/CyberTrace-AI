@@ -1,6 +1,6 @@
-# Free-tier Render Blueprint for CyberTrace AI FastAPI backend.
-# NOTE: No paid services. Free web services spin down after 15 min inactivity (~50-60s cold start).
-# Run `alembic upgrade head` explicitly ONLY after confirming the target Neon database.
+# INACTIVE / DEFERRED Render Blueprint for CyberTrace AI FastAPI backend.
+# Do NOT deploy while PostgreSQL runs strictly on local Windows (127.0.0.1 is unreachable from Render).
+# Never expose local PostgreSQL publicly or disable database authentication.
 services:
   - type: web
     name: cybertrace-ai-api

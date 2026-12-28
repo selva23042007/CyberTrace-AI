@@ -10,7 +10,6 @@ from sqlalchemy import engine_from_config, pool
 import app.models  # noqa: F401 - Registers all 31 ORM models on Base.metadata
 from app.core.config import get_settings
 from app.database.base import Base
-from app.database.session import normalize_database_url
 
 config = context.config
 
@@ -21,7 +20,7 @@ target_metadata = Base.metadata
 
 
 def _get_database_url() -> str:
-    return normalize_database_url(get_settings().database_url)
+    return get_settings().database_url
 
 
 def run_migrations_offline() -> None:

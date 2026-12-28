@@ -1,4 +1,4 @@
-"""PostgreSQL BYTEA storage table for bounded evidence & report artifacts (Neon-safe)."""
+"""PostgreSQL BYTEA storage table for bounded evidence & report artifacts."""
 
 from __future__ import annotations
 
